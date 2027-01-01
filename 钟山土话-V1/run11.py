@@ -20,7 +20,7 @@ def units(text):
 def main():
     rows = read("Run11-记音草表.csv")
     source = read("词典与发音校对.csv")
-    assert len(rows) == len(source) == 50
+    assert len(rows) == len(source) == len({r["原写"] for r in rows}) > 0
     mapping = {}
     sounds = set()
     for r, ref in zip(rows, source):
@@ -88,4 +88,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
