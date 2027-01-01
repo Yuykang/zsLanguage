@@ -1,0 +1,26 @@
+# Local experiments and private data
+/plan/
+**/clips/
+**/raw_audio/
+**/checkpoints/
+**/blind_eval/
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.ogg
+*.aac
+*.opus
+*.mp4
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npz
+*.ipynb
+*.zip
+.env
+.env.*
+__pycache__/
+*.pyc
