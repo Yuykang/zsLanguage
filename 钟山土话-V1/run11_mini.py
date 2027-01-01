@@ -64,7 +64,7 @@ def distance(a, b):
     return row[-1]
 
 
-def train(xs, ys, ids, steps=100):
+def train(xs, ys, ids, steps=100, *, augment=None, return_scores=False):
     vocab = [''] + sorted({u for i in ids for u in ys[i]})
     targets = [[vocab.index(u) for u in ys[i]] for i in ids]
     x = np.vstack([xs[i] for i in ids])
@@ -74,14 +74,21 @@ def train(xs, ys, ids, steps=100):
     v = rng.normal(size=(96, len(vocab)))*.05
     m, s = [0., 0.], [0., 0.]
     for t in range(1, steps+1):
-        h = np.tanh(x @ w)
+        batch = x if augment is None else augment(x, cuts, rng)
+        h = np.tanh(batch @ w)
         grad = np.vstack([ctc(z, y)[1] for z, y in
                           zip(np.split(h @ v, cuts), targets)])
-        grads = [x.T @ ((grad @ v.T)*(1-h*h)), h.T @ grad]
+        grads = [batch.T @ ((grad @ v.T)*(1-h*h)), h.T @ grad]
         for k, param in enumerate((w, v)):
             m[k] = .9*m[k]+.1*grads[k]
             s[k] = .999*s[k]+.001*grads[k]**2
             param -= .005*m[k]/(1-.9**t)/(np.sqrt(s[k]/(1-.999**t))+1e-8)
+
+    if return_scores:
+        def predict(audio):
+            z = np.tanh(audio @ w) @ v
+            return z - np.logaddexp.reduce(z, axis=1, keepdims=True)
+        return vocab, predict
 
     def decode(audio):
         best = (np.tanh(audio @ w) @ v).argmax(1)
