@@ -8,6 +8,13 @@ mode=sys.argv[1]
 assert mode in ('xls','fun') and torch.cuda.is_available()
 labels,train,dev,test,vocab=split(base)
 out=base/'checkpoints'/('zs_spoken9_'+mode)
+scale = len(sys.argv) > 2
+if scale:
+    from scale_split import subset
+    assert mode == 'fun'
+    size = int(sys.argv[2])
+    train,vocab,stats,period = subset(labels,train,dev,test,size)
+    out = base/'checkpoints'/f'zs_spoken10_fun_{size}'
 out.mkdir(exist_ok=True)
 if (out/'result.json').exists():
     print('already complete')
@@ -114,7 +121,7 @@ else:
     def predict(i):
         r=m.generate(input=[paths[i]],cache={},batch_size=1)
         return norm(rich_transcription_postprocess(r[0]['text'])) if r else ''
-    epochs,interval=10,2
+    epochs,interval=(period*5,period) if scale else (10,2)
 
 @torch.no_grad()
 def evaluate(ids):
@@ -175,5 +182,7 @@ result=dict(baseline=baseline,selected=selected,dev=best,test=evaluate(test),tra
 torch.save(state,out/'selected_trainable.pt')
 restore(last)
 result['last_train']=evaluate(train)
+if scale:
+    result.update(stats, selected_steps=selected*len(train)//4, max_steps=90)
 save('result.json',result)
 print('DONE',mode,selected,result['test']['cer'])
