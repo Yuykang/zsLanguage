@@ -16,7 +16,7 @@ from funasr.utils.postprocess_utils import rich_transcription_postprocess
 
 random.seed(42); np.random.seed(42); torch.manual_seed(42)
 
-BASE = "/content/drive/MyDrive/zhongshan_dialect"
+BASE = "/content/drive/MyDrive/zsLanguage"
 META_V4 = sys.argv[2]
 INIT_DIR = Path(BASE) / "checkpoints/funasr_nano_v4_run1"
 SAVE_DIR = Path(BASE)/f"checkpoints/funasr_nano_v5_run{run}"

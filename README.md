@@ -32,4 +32,4 @@ python 钟山土话-V1/run11.py
 python 钟山土话-V1/run13.py /path/to/clips
 ```
 
-早期 [Colab 脚本](dialect/)依赖本地准备数据和 Google Drive 检查点，沿用原实验目录约定。公开仓库只提供脚本、文本标注和研究记录。请将原始录音、独立盲测、权重和含运行输出的笔记本保存在仓库外。
+早期 [Colab 脚本](dialect/)默认读写 Google Drive 下的 `My Drive/zsLanguage/`（2027-01-02 由原 `zhongshan_dialect/` 更名并收拢），云端目录按 `raw_audio/`、`clips/`、`checkpoints/`、`notebooks/`、`听音校对/` 及根目录元数据、独立盲测文件组织。公开仓库只提供脚本、文本标注和研究记录；原始录音、听音校对视频、独立盲测、模型权重和含运行输出的笔记本保存在云盘或仓库外本地目录，不提交至本仓库。

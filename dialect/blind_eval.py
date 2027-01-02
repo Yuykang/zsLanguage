@@ -13,7 +13,7 @@ from funasr.utils.postprocess_utils import rich_transcription_postprocess
 from opencc import OpenCC
 from peft import PeftModel
 
-base = Path("/content/drive/MyDrive/zhongshan_dialect")
+base = Path("/content/drive/MyDrive/zsLanguage")
 run = int(sys.argv[1])
 folder = {1: "funasr_nano_v4_run1", 7: "funasr_nano_v5_run7/epoch_01",
           8: "funasr_nano_v5_run8/epoch_04"}[run]

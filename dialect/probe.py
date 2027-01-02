@@ -3,7 +3,7 @@ import csv, hashlib, io, json, sys, tempfile, zipfile
 from pathlib import Path
 import torch
 
-base = Path('/content/drive/MyDrive/zhongshan_dialect')
+base = Path('/content/drive/MyDrive/zsLanguage')
 mode = sys.argv[1]
 assert mode in ('asr','text') and torch.cuda.is_available()
 out = base / f'zs_probe1230_{mode}.csv'

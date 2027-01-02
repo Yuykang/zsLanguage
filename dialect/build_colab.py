@@ -10,7 +10,7 @@ from pathlib import Path
 import sys,subprocess,json
 if not Path('/content/drive/MyDrive').exists():
     drive.mount('/content/drive')
-base=Path('/content/drive/MyDrive/zhongshan_dialect')
+base=Path('/content/drive/MyDrive/zsLanguage')
 """)
 cell((root/'prepare_v5.py').read_text(encoding='utf-8-sig')+'''
 import soundfile as sf, numpy as np, pandas as pd

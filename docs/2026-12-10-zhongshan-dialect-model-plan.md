@@ -139,6 +139,8 @@ for step in range(1, STEPS + 1):
 
 ### 5.3 Google Drive 目录与标注表结构（一次建好不返工）
 
+> 2027-01-02 更新：Google Drive 主目录已由 `zhongshan_dialect/` 统一更名为 `zsLanguage/`，并增设 `notebooks/` 与 `听音校对/` 子目录；下文保留早期规划记录。
+
 在 Google Drive 建立目录 `zhongshan_dialect/`：
 
 ```text

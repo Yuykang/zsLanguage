@@ -3,7 +3,7 @@ import torch, numpy as np, soundfile as sf
 from torch import nn
 from spoken_split import split, distance, norm, Path, random, json
 
-base=Path('/content/drive/MyDrive/zhongshan_dialect')
+base=Path('/content/drive/MyDrive/zsLanguage')
 mode=sys.argv[1]
 assert mode in ('xls','fun') and torch.cuda.is_available()
 labels,train,dev,test,vocab=split(base)
